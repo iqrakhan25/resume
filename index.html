@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iqra Khan — Resume</title>
+  <meta name="description" content="Responsive one-page resume (HTML + CSS only)">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0f172a;
+      --accent-2:#065f46;
+      --glass:rgba(255,255,255,0.6);
+      --max-width:1000px;
+      --gap:1rem;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#eef2f7);
+      color:var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+    }
+
+    /* Page container */
+    .resume{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      box-shadow:0 8px 30px rgba(15,23,42,0.08);
+      border-radius:14px;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns:1fr;
+    }
+
+    /* Header */
+    header{
+      padding:1.6rem 1.6rem;
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      border-bottom:1px solid #eef2f6;
+      background:linear-gradient(90deg, rgba(6,95,70,0.03), rgba(2,6,23,0.01));
+    }
+    .avatar{
+      width:88px;height:88px;border-radius:14px;flex:0 0 88px;display:grid;place-items:center;background:var(--glass);border:1px solid rgba(15,23,42,0.04)
+    }
+    .avatar svg{width:64px;height:64px;opacity:.95}
+    .head-info{flex:1}
+    .name{font-size:1.3rem;font-weight:700;margin:0}
+    .title{margin:0;color:var(--muted);font-weight:600}
+    .contact{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+    .chip{background:#f3f6f9;padding:.35rem .6rem;border-radius:999px;font-size:.85rem;color:var(--muted);border:1px solid rgba(15,23,42,0.03)}
+
+    /* Main content */
+    main{display:grid;grid-template-columns:1fr;gap:1.2rem;padding:1.6rem}
+    section{background:transparent}
+    h2{font-size:.95rem;margin:0 0 .6rem 0;color:var(--accent-2)}
+    p.lead{margin:.1rem 0 .8rem 0;color:var(--muted)}
+
+    /* Two column layout for larger screens */
+    @media(min-width:820px){
+      .resume{grid-template-columns:320px 1fr}
+      header{grid-column:1 / 3}
+      main{grid-template-columns:1fr 2fr;padding:1.6rem}
+      .left{padding-right:1rem;border-right:1px dashed #eef4f7}
+      .right{padding-left:1rem}
+    }
+
+    /* Lists & small utilities */
+    .meta{display:flex;flex-direction:column;gap:.75rem}
+    .meta .item{display:flex;gap:.6rem;align-items:flex-start}
+    .meta .item strong{display:block;font-weight:600}
+    .skill-list{display:flex;flex-wrap:wrap;gap:.5rem}
+    .skill{padding:.35rem .6rem;border-radius:999px;background:#f7fbff;border:1px solid rgba(2,6,23,0.03);font-size:.85rem}
+
+    /* Experience / Education cards */
+    .card{padding:.9rem;border-radius:10px;background:linear-gradient(180deg,#ffffff, #fbfdff);border:1px solid #f1f5f9}
+    .job{margin-bottom:.9rem}
+    .job h3{margin:.15rem 0;font-size:.98rem}
+    .muted{color:var(--muted);font-size:.9rem}
+    ul.responsibilities{margin:.5rem 0 .2rem 1rem}
+
+    /* Footer small */
+    footer{padding:1rem;border-top:1px solid #eef2f6;text-align:center;font-size:.85rem;color:var(--muted)}
+
+    /* Print-friendly */
+    @media print{
+      body{padding:0;background:white}
+      .resume{box-shadow:none;border-radius:0}
+      header{border-bottom:1px solid #ddd}
+      footer{display:none}
+    }
+
+  </style>
+</head>
+<body>
+  <article class="resume" role="document">
+    <header>
+      <div class="avatar" aria-hidden="true">
+        <!-- simple user SVG -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#e6ffef"/><path d="M12 12a3 3 0 100-6 3 3 0 000 6zM4 20a7 7 0 0116 0" stroke="#065f46" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="head-info">
+        <h1 class="name">Iqra Khan</h1>
+        <p class="title">Computer Science Student — Frontend • Flutter • UX</p>
+        <div class="contact" aria-label="contact information">
+          <div class="chip">Quetta, Pakistan</div>
+          <div class="chip">iqra.khan@example.com</div>
+          <div class="chip">+92 3XX-XXXXXXX</div>
+          <div class="chip">github.com/iqra-k</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="left">
+        <section class="card">
+          <h2>About</h2>
+          <p class="lead">Concise, results-driven computer science student with practical experience building responsive web and mobile interfaces. Passionate about accessibility and clean UI.</p>
+
+          <h2>Skills</h2>
+          <div class="skill-list" role="list">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS (Responsive)</span>
+            <span class="skill">Flexbox & Grid</span>
+            <span class="skill">Flutter & Dart</span>
+            <span class="skill">Git</span>
+            <span class="skill">Figma (UI)</span>
+          </div>
+
+          <h2>Contact</h2>
+          <div class="meta">
+            <div class="item"><strong>Email</strong><span class="muted">iqra.khan@example.com</span></div>
+            <div class="item"><strong>Phone</strong><span class="muted">+92 3XX-XXXXXXX</span></div>
+            <div class="item"><strong>Website</strong><span class="muted">github.com/iqra-k</span></div>
+          </div>
+
+          <h2>Languages</h2>
+          <div class="meta">
+            <div class="item"><strong>English</strong><span class="muted">Fluent</span></div>
+            <div class="item"><strong>Urdu</strong><span class="muted">Native</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="right">
+        <section>
+          <h2>Experience</h2>
+          <div class="card">
+            <div class="job">
+              <h3>Frontend Intern — Example Co.</h3>
+              <div class="muted">Jun 2024 – Aug 2024 • Remote</div>
+              <ul class="responsibilities">
+                <li>Built responsive landing pages using HTML/CSS and optimized for mobile.</li>
+                <li>Worked with designers to implement accessible components and improved performance.</li>
+              </ul>
+            </div>
+
+            <div class="job">
+              <h3>Student App Project — Mental Health Fitness</h3>
+              <div class="muted">2025 • University Project</div>
+              <ul class="responsibilities">
+                <li>Designed UI/UX mockups in Figma and implemented a responsive front-end prototype.</li>
+                <li>Implemented image upload/download flows for posts (front-end simulation).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-top:1rem">
+          <h2>Education</h2>
+          <div class="card">
+            <h3>Bachelor of Science in Computer Science</h3>
+            <div class="muted">University Name — 2022 — Present</div>
+            <p class="muted">Relevant courses: Mobile App Development, Web Development, HCI</p>
+          </div>
+        </section>
+
+        <section style="margin-top:1rem">
+          <h2>Projects</h2>
+          <div class="card">
+            <h3>Taskly — Notes & Tasks App</h3>
+            <div class="muted">Flutter • Dart • SQLite</div>
+            <p class="muted">A task/notes app inspired by the Eisenhower Matrix for prioritized task management. Implemented local storage and CRUD features.</p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer>
+      PDF-friendly • Print (Ctrl/Cmd+P) friendly • Single-file responsive resume
+    </footer>
+  </article>
+</body>
+</html>
