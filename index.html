@@ -8,26 +8,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#f6f7fb;
+      --bg-gradient: linear-gradient(135deg,#f5f7ff 0%, #fff7fb 100%);
       --card:#ffffff;
       --muted:#6b7280;
-      --accent:#0f172a;
+      --text:#0f172a;
+      --accent:#0ea5e9;
       --accent-2:#065f46;
-      --glass:rgba(255,255,255,0.6);
+      --shadow-lg: 0 15px 40px rgba(2,6,23,0.10);
+      --shadow-sm: 0 6px 18px rgba(2,6,23,0.06);
+      --radius:14px;
       --max-width:1000px;
-      --gap:1rem;
     }
+
+    /* Reset */
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
       margin:0;
       font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background:linear-gradient(180deg,var(--bg),#eef2f7);
-      color:var(--accent);
+      background:var(--bg-gradient);
+      color:var(--text);
       display:flex;
       align-items:center;
       justify-content:center;
-      padding:2rem;
+      padding:36px 18px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
     }
 
     /* Page container */
@@ -35,65 +41,70 @@
       width:100%;
       max-width:var(--max-width);
       background:var(--card);
-      box-shadow:0 8px 30px rgba(15,23,42,0.08);
-      border-radius:14px;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow-lg);
       overflow:hidden;
       display:grid;
       grid-template-columns:1fr;
+      transition:transform .25s ease, box-shadow .25s ease;
     }
+    .resume:focus-within,
+    .resume:hover{ transform:translateY(-6px); box-shadow: 0 28px 60px rgba(2,6,23,0.12); }
 
     /* Header */
     header{
-      padding:1.6rem 1.6rem;
+      padding:28px 28px;
       display:flex;
-      gap:1rem;
+      gap:18px;
       align-items:center;
-      border-bottom:1px solid #eef2f6;
-      background:linear-gradient(90deg, rgba(6,95,70,0.03), rgba(2,6,23,0.01));
+      background:linear-gradient(90deg, rgba(14,165,233,0.06), rgba(6,95,70,0.03));
+      border-bottom:1px solid rgba(2,6,23,0.04);
     }
     .avatar{
-      width:88px;height:88px;border-radius:14px;flex:0 0 88px;display:grid;place-items:center;background:var(--glass);border:1px solid rgba(15,23,42,0.04)
+      width:96px;height:96px;border-radius:16px;flex:0 0 96px;display:grid;place-items:center;background:linear-gradient(180deg,#fff,#f3fbff);
+      box-shadow:var(--shadow-sm);
+      border:1px solid rgba(2,6,23,0.04);
     }
     .avatar svg{width:64px;height:64px;opacity:.95}
-    .head-info{flex:1}
-    .name{font-size:1.3rem;font-weight:700;margin:0}
+    .head-info{flex:1;min-width:0}
+    .name{font-size:1.6rem;font-weight:700;margin:0 0 4px 0;letter-spacing:0.2px}
     .title{margin:0;color:var(--muted);font-weight:600}
-    .contact{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
-    .chip{background:#f3f6f9;padding:.35rem .6rem;border-radius:999px;font-size:.85rem;color:var(--muted);border:1px solid rgba(15,23,42,0.03)}
+    .contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{background:rgba(2,6,23,0.04);padding:6px 10px;border-radius:999px;font-size:.86rem;color:var(--muted);border:1px solid rgba(2,6,23,0.02)}
 
-    /* Main content */
-    main{display:grid;grid-template-columns:1fr;gap:1.2rem;padding:1.6rem}
-    section{background:transparent}
-    h2{font-size:.95rem;margin:0 0 .6rem 0;color:var(--accent-2)}
-    p.lead{margin:.1rem 0 .8rem 0;color:var(--muted)}
-
-    /* Two column layout for larger screens */
+    /* Main grid */
+    main{display:grid;grid-template-columns:1fr;gap:20px;padding:24px}
     @media(min-width:820px){
       .resume{grid-template-columns:320px 1fr}
       header{grid-column:1 / 3}
-      main{grid-template-columns:1fr 2fr;padding:1.6rem}
-      .left{padding-right:1rem;border-right:1px dashed #eef4f7}
-      .right{padding-left:1rem}
+      main{grid-template-columns:1fr 2fr;padding:28px}
+      .left{padding-right:18px;border-right:1px dashed rgba(2,6,23,0.04)}
+      .right{padding-left:18px}
     }
 
-    /* Lists & small utilities */
-    .meta{display:flex;flex-direction:column;gap:.75rem}
-    .meta .item{display:flex;gap:.6rem;align-items:flex-start}
-    .meta .item strong{display:block;font-weight:600}
-    .skill-list{display:flex;flex-wrap:wrap;gap:.5rem}
-    .skill{padding:.35rem .6rem;border-radius:999px;background:#f7fbff;border:1px solid rgba(2,6,23,0.03);font-size:.85rem}
+    /* Section headings */
+    h2{font-size:.95rem;margin:0 0 10px 0;color:var(--accent-2);font-weight:700;display:inline-block}
+    p.lead{margin:.15rem 0 .8rem 0;color:var(--muted);line-height:1.45}
 
-    /* Experience / Education cards */
-    .card{padding:.9rem;border-radius:10px;background:linear-gradient(180deg,#ffffff, #fbfdff);border:1px solid #f1f5f9}
-    .job{margin-bottom:.9rem}
-    .job h3{margin:.15rem 0;font-size:.98rem}
-    .muted{color:var(--muted);font-size:.9rem}
-    ul.responsibilities{margin:.5rem 0 .2rem 1rem}
+    /* Cards & utility */
+    .card{padding:14px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(2,6,23,0.03);box-shadow:var(--shadow-sm)}
+    .meta{display:flex;flex-direction:column;gap:10px}
+    .meta .item{display:flex;gap:8px;align-items:flex-start}
+    .meta .item strong{display:block;font-weight:600;font-size:.95rem}
+    .muted{color:var(--muted);font-size:.92rem}
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{padding:7px 10px;border-radius:999px;background:#f3fbff;border:1px solid rgba(2,6,23,0.02);font-size:.88rem;color:var(--text)}
+    .job{margin-bottom:12px}
+    .job h3{margin:.15rem 0;font-size:1rem}
+    .job .when{color:var(--muted);font-size:.9rem}
 
-    /* Footer small */
-    footer{padding:1rem;border-top:1px solid #eef2f6;text-align:center;font-size:.85rem;color:var(--muted)}
+    ul.responsibilities{margin:.5rem 0 .2rem 1.1rem}
+    ul.responsibilities li{margin-bottom:6px;line-height:1.45}
 
-    /* Print-friendly */
+    /* small footer */
+    footer{padding:14px;border-top:1px solid rgba(2,6,23,0.03);text-align:center;font-size:.85rem;color:var(--muted)}
+
+    /* print */
     @media print{
       body{padding:0;background:white}
       .resume{box-shadow:none;border-radius:0}
@@ -101,19 +112,34 @@
       footer{display:none}
     }
 
+    /* small interactions */
+    a.inline{
+      color:var(--accent);
+      text-decoration:none;
+      border-bottom:1px dashed rgba(14,165,233,0.25);
+    }
+    .soft-cta{
+      display:inline-block;margin-top:10px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent) 0%, var(--accent-2) 100%);color:white;font-weight:600;text-decoration:none;font-size:.92rem;box-shadow:0 6px 20px rgba(14,165,233,0.12)
+    }
+
   </style>
 </head>
 <body>
-  <article class="resume" role="document">
+  <article class="resume" role="document" aria-labelledby="resume-title">
     <header>
       <div class="avatar" aria-hidden="true">
         <!-- simple user SVG -->
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="4" fill="#e6ffef"/><path d="M12 12a3 3 0 100-6 3 3 0 000 6zM4 20a7 7 0 0116 0" stroke="#065f46" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="avatar">
+          <rect width="24" height="24" rx="5" fill="#e6ffef"/>
+          <path d="M12 12a3 3 0 100-6 3 3 0 000 6zM4 20a7 7 0 0116 0" stroke="#065f46" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
+
       <div class="head-info">
-        <h1 class="name">Iqra Khan</h1>
+        <h1 id="resume-title" class="name">Iqra Khan</h1>
         <p class="title">Computer Science Student — Frontend • Flutter • UX</p>
-        <div class="contact" aria-label="contact information">
+
+        <div class="contact" aria-label="Contact details">
           <div class="chip">Quetta, Pakistan</div>
           <div class="chip">iqra.khan@example.com</div>
           <div class="chip">+92 3XX-XXXXXXX</div>
@@ -123,9 +149,10 @@
     </header>
 
     <main>
+      <!-- LEFT COLUMN -->
       <div class="left">
-        <section class="card">
-          <h2>About</h2>
+        <section class="card" aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
           <p class="lead">Concise, results-driven computer science student with practical experience building responsive web and mobile interfaces. Passionate about accessibility and clean UI.</p>
 
           <h2>Skills</h2>
@@ -135,17 +162,17 @@
             <span class="skill">Flexbox & Grid</span>
             <span class="skill">Flutter & Dart</span>
             <span class="skill">Git</span>
-            <span class="skill">Figma (UI)</span>
+            <span class="skill">Figma</span>
           </div>
 
-          <h2>Contact</h2>
-          <div class="meta">
+          <h2 style="margin-top:14px">Contact</h2>
+          <div class="meta" aria-label="detailed contact">
             <div class="item"><strong>Email</strong><span class="muted">iqra.khan@example.com</span></div>
             <div class="item"><strong>Phone</strong><span class="muted">+92 3XX-XXXXXXX</span></div>
             <div class="item"><strong>Website</strong><span class="muted">github.com/iqra-k</span></div>
           </div>
 
-          <h2>Languages</h2>
+          <h2 style="margin-top:14px">Languages</h2>
           <div class="meta">
             <div class="item"><strong>English</strong><span class="muted">Fluent</span></div>
             <div class="item"><strong>Urdu</strong><span class="muted">Native</span></div>
@@ -153,53 +180,64 @@
         </section>
       </div>
 
+      <!-- RIGHT COLUMN -->
       <div class="right">
-        <section>
-          <h2>Experience</h2>
+        <section aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
           <div class="card">
-            <div class="job">
-              <h3>Frontend Intern — Example Co.</h3>
-              <div class="muted">Jun 2024 – Aug 2024 • Remote</div>
+            <div class="job" aria-labelledby="job1">
+              <h3 id="job1">Frontend Intern — Example Co.</h3>
+              <div class="when">Jun 2024 – Aug 2024 • Remote</div>
               <ul class="responsibilities">
-                <li>Built responsive landing pages using HTML/CSS and optimized for mobile.</li>
-                <li>Worked with designers to implement accessible components and improved performance.</li>
+                <li>Built responsive landing pages using semantic HTML & modern CSS (Flexbox, Grid).</li>
+                <li>Worked with designers to implement accessible components and improved performance metrics.</li>
               </ul>
             </div>
 
-            <div class="job">
-              <h3>Student App Project — Mental Health Fitness</h3>
-              <div class="muted">2025 • University Project</div>
+            <div class="job" aria-labelledby="job2">
+              <h3 id="job2">Student App Project — Mental Health Fitness</h3>
+              <div class="when">2025 • University Project</div>
               <ul class="responsibilities">
                 <li>Designed UI/UX mockups in Figma and implemented a responsive front-end prototype.</li>
-                <li>Implemented image upload/download flows for posts (front-end simulation).</li>
+                <li>Implemented image upload/download flows (front-end simulation) and mobile-first layouts.</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section style="margin-top:1rem">
-          <h2>Education</h2>
+        <section style="margin-top:16px" aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
           <div class="card">
             <h3>Bachelor of Science in Computer Science</h3>
-            <div class="muted">University Name — 2022 — Present</div>
+            <div class="when">University Name — 2022 — Present</div>
             <p class="muted">Relevant courses: Mobile App Development, Web Development, HCI</p>
           </div>
         </section>
 
-        <section style="margin-top:1rem">
-          <h2>Projects</h2>
+        <section style="margin-top:16px" aria-labelledby="projects-title">
+          <h2 id="projects-title">Projects</h2>
           <div class="card">
             <h3>Taskly — Notes & Tasks App</h3>
-            <div class="muted">Flutter • Dart • SQLite</div>
+            <div class="when">Flutter • Dart • SQLite</div>
             <p class="muted">A task/notes app inspired by the Eisenhower Matrix for prioritized task management. Implemented local storage and CRUD features.</p>
           </div>
         </section>
 
+        <section style="margin-top:16px" aria-labelledby="links-title">
+          <h2 id="links-title">Links</h2>
+          <div class="card">
+            <p class="muted">You can link to your portfolio, GitHub, or a downloadable PDF (if you add a hosted PDF later).</p>
+            <a class="soft-cta" href="#" onclick="return false">Download PDF</a>
+            <div style="margin-top:8px">
+              <a class="inline" href="#" onclick="return false">View GitHub Profile</a>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
 
     <footer>
-      PDF-friendly • Print (Ctrl/Cmd+P) friendly • Single-file responsive resume
+      Print-friendly • Single-file responsive resume — Press <strong>Ctrl/Cmd + P</strong> to save as PDF
     </footer>
   </article>
 </body>
